@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Lazy Susan · a 3D takeout menu</title>
+  <meta name="description" content="A small Chinese takeout menu you can spin, built with three.js.">
+  <meta name="theme-color" content="#140907">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥡</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js",
+      "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js",
+      "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.tsl.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main id="stage" aria-label="3D table with the dishes. Drag to spin, click a dish to look closer."></main>
+
+  <aside id="card">
+    <header>
+      <p class="seal" lang="zh" aria-hidden="true">转盘</p>
+      <div>
+        <h1>The Lazy Susan</h1>
+        <p class="tag">Chinese takeout · made to order</p>
+      </div>
+    </header>
+    <ol id="dishes"></ol>
+    <footer>
+      <button id="overview" type="button">Whole table</button>
+      <p>Drag to spin · click a dish<span class="keys"> · ← → · Esc</span></p>
+    </footer>
+  </aside>
+
+  <div id="loading" role="status"><span>Heating up the wok…</span></div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

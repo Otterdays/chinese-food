@@ -1,0 +1,127 @@
+:root {
+  --ink: #2a120c;
+  --paper: #f4e8d2;
+  --red: #a3231a;
+  --gold: #c99a45;
+  --muted: #7a5a48;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #140907;
+  color: var(--ink);
+  font-family: Fraunces, Georgia, "Times New Roman", serif;
+}
+
+#stage { position: fixed; inset: 0; touch-action: none; cursor: grab; }
+#stage.dragging { cursor: grabbing; }
+#stage.pointing { cursor: pointer; }
+#stage canvas { display: block; }
+
+#card {
+  position: fixed;
+  top: 20px; left: 20px; bottom: 20px;
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border-radius: 6px;
+  box-shadow: 0 24px 60px rgb(0 0 0 / .55), inset 0 0 0 6px var(--paper), inset 0 0 0 8px var(--red), inset 0 0 0 11px var(--paper), inset 0 0 0 12px var(--gold);
+  padding: 30px 28px 24px;
+}
+
+header { display: flex; gap: 14px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid rgb(122 90 72 / .35); }
+.seal {
+  writing-mode: vertical-rl;
+  background: var(--red);
+  color: var(--paper);
+  padding: 8px 5px;
+  border-radius: 4px;
+  font-size: 17px;
+  letter-spacing: 3px;
+  font-family: "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+}
+h1 { font-size: 25px; font-weight: 800; line-height: 1.1; color: var(--red); }
+.tag { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+#dishes { list-style: none; overflow-y: auto; flex: 1; scrollbar-width: thin; padding-right: 8px; margin-right: -8px; }
+#dishes li { border-bottom: 1px dashed rgb(122 90 72 / .3); }
+
+.dish {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  gap: 2px 8px;
+  align-items: baseline;
+  background: none;
+  border: 0;
+  padding: 13px 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.dish .no { color: var(--gold); font-weight: 800; font-size: 13px; }
+.dish .name { font-size: 17px; font-weight: 600; }
+.dish .price { font-variant-numeric: tabular-nums; font-size: 15px; }
+.dish .zh { grid-column: 2 / -1; font-size: 13px; color: var(--muted); font-family: "Noto Serif CJK SC", "Songti SC", SimSun, serif; }
+li.on .name { color: var(--red); }
+@media (hover: hover) { .dish:hover .name { color: var(--red); } }
+button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+.more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; visibility: hidden; }
+li.on .more { grid-template-rows: 1fr; visibility: visible; }
+.more > div { overflow: hidden; padding-left: 32px; }
+.more p { font-size: 14px; line-height: 1.5; }
+.more dl { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 14px; font-size: 13px; }
+.more dl div { display: flex; gap: 6px; }
+.more dt { color: var(--muted); }
+.more dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+#card footer { padding-top: 14px; text-align: center; }
+#overview {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--red);
+  color: var(--paper);
+  border: 0;
+  border-radius: 99px;
+  padding: 9px 22px;
+  cursor: pointer;
+}
+@media (hover: hover) { #overview:hover { background: #861a13; } }
+#card footer p { font-size: 12px; color: var(--muted); margin-top: 10px; }
+
+#loading {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+  background: #140907;
+  color: var(--paper);
+  font-size: 20px;
+  transition: opacity .6s ease, visibility .6s;
+  z-index: 5;
+}
+#loading.done { opacity: 0; visibility: hidden; }
+
+@media (max-width: 760px), (max-aspect-ratio: 3/4) {
+  #card {
+    top: auto; left: 8px; right: 8px; bottom: 8px;
+    width: auto;
+    height: 42%;
+    padding: 20px 20px 16px;
+  }
+  .seal, .tag, #card footer p { display: none; }
+  header { padding-bottom: 8px; justify-content: space-between; }
+  h1 { font-size: 20px; }
+  .dish { padding: 9px 0; }
+  #card footer { padding-top: 8px; }
+  #overview { padding: 7px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more, #loading { transition: none; }
+}
